@@ -23,6 +23,20 @@
 # sin terminar de arrancar (aborto "Can't start stack, last instance: starting SnoopLogger").
 # OJO: los comentarios NO pueden ir dentro de una lista continuada con backslash (Kati:
 # "multiple target patterns"), de ahi que esten aqui arriba.
+
+# DRM Widevine (2026-12-07): stack completo importado del commit "Complete DRM
+# repair" (0d5963ad) del repo hermana vendor_xiaomi_mocha-nexus9EGL: HAL
+# android.hardware.drm@1.3-service.widevine + CDM (libwvhidl) + engine +
+# liboemcrypto/libstlport + rc de init, todo como prebuilts en widevine/.
+# Verificado en dispositivo (prueba empirica 2026-12-07): servicio running,
+# 9 factories HIDL registradas (instancia "widevine", @1.0-1.3), el libwvhidl
+# del commit mapeado (resuelve libprotobuf-cpp-lite-3.9.1.so via el symlink de
+# device/xiaomi/mocha/shims/Android.mk), sin errores de enlace y conviviendo
+# con las instancias clearkey/default. La copia vieja de libwvdrmengine.so en
+# PRODUCT_COPY_FILES se quita: /vendor es symlink a /system/vendor en este
+# layout no-Treble y el modulo nuevo es dueno unico del engine.
+$(call inherit-product, vendor/xiaomi/mocha/widevine/widevine.mk)
+
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/mocha/proprietary/bin/conn_init:system/bin/conn_init \
     vendor/xiaomi/mocha/proprietary/etc/bluetooth/bdaddr:system/etc/bluetooth/bdaddr \
@@ -222,6 +236,5 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/mocha/proprietary/vendor/lib/libwvm.so:system/vendor/lib/libwvm.so \
     vendor/xiaomi/mocha/proprietary/vendor/lib/liboemcrypto.t124.so:system/vendor/lib/liboemcrypto.t124.so \
     vendor/xiaomi/mocha/proprietary/vendor/lib/libnvodm_imager.t124.so:system/vendor/lib/libnvodm_imager.t124.so \
-    vendor/xiaomi/mocha/proprietary/vendor/lib/mediadrm/libwvdrmengine.so:system/vendor/lib/mediadrm/libwvdrmengine.so \
     vendor/xiaomi/mocha/proprietary/vendor/lib/libaptXHD_encoder.so:$(TARGET_COPY_OUT_VENDOR)/lib/libaptXHD_encoder.so \
     vendor/xiaomi/mocha/proprietary/vendor/lib/libaptX_encoder.so:$(TARGET_COPY_OUT_VENDOR)/lib/libaptX_encoder.so 
