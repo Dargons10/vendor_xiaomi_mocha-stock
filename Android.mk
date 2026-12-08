@@ -18,4 +18,6 @@ LOCAL_PATH := $(call my-dir)
 
 ifeq ($(TARGET_DEVICE),mocha)
 
+include $(call all-makefiles-under,$(LOCAL_PATH))
+
 endif
